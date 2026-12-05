@@ -1,0 +1,5 @@
+interface:
+  display_name: "楚狐狸直播录屏及平台监控-大冰的小屋"
+  short_description: "录制抖音和快手直播，抓取精彩片段，监看互动数据与关键词提醒"
+  icon_small: "./Chrome 扩展/icons/recorder-pet.png"
+  default_prompt: "使用 $chuhuli-dabing-live 打开大冰的小屋直播录制操作台。"
