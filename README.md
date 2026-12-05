@@ -6,7 +6,7 @@
 
 在 Mac 上录制抖音、快手直播间，边录边抓精彩片段、查看互动数据。录像、弹幕和提醒保存在你选定的本地文件夹。
 
-**[直播录屏及平台监控安装包-大冰的小屋](./直播录屏及平台监控安装包-大冰的小屋.zip)** · [安装与桌宠连接](references/部署与同步.md) · [查看 Skill 说明](SKILL.md)
+**[直播录屏及平台监控安装包-大冰的小屋](https://github.com/thanhlien87463-cmyk/chuhuli-dabing-live/releases/download/%E5%A4%A7%E5%86%B0%E7%9A%84%E5%B0%8F%E5%B1%8B/chuhuli-dabing-live-v1.3.0.zip)** · [安装与桌宠连接](references/部署与同步.md) · [查看 Skill 说明](SKILL.md)
 
 ## 录一场直播
 
