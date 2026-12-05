@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>楚狐狸直播录屏及平台监控-大冰的小屋</title>
+  <link rel="stylesheet" href="Chrome%20扩展/studio.css">
+</head>
+<body class="studio">
+  <main>
+    <header class="masthead">
+      <a class="button masthead" href="liverecorderpet://studio" title="点击桌宠，打开录制操作台">
+        <img src="Chrome%20扩展/icons/recorder-pet.png" width="42" height="42" alt="">
+        打开录制操作台
+      </a>
+    </header>
+    <section class="hero">
+      <h1>楚狐狸直播录屏及平台监控-大冰的小屋</h1>
+      <p>完成一次安装后，在抖音或快手直播间点工具栏上的录制按钮。</p>
+    </section>
+    <section class="studio-row guide" style="align-items:start">
+      <h2>第一次打开</h2>
+      <ol>
+        <li>打开 Google Chrome，在地址栏输入 <code>chrome://extensions</code> 并回车。</li>
+        <li>开启右上角的「开发者模式」，点击「加载已解压的扩展程序」。</li>
+        <li>在弹出的文件夹选择窗口按 <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>G</kbd>，粘贴下面的路径，回车并点击「选择」。</li>
+        <li>在自动打开的工作台选择一个保存文件夹。可用 Chrome 工具栏的拼图按钮把「楚狐狸直播录屏及平台监控-大冰的小屋」固定到工具栏。</li>
+      </ol>
+    </section>
+    <p style="margin:14px 0 0">
+      <input id="extension-path" aria-label="扩展文件夹路径" readonly spellcheck="false"
+        style="width:100%;font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text)"
+        value="解压后的技能目录/Chrome 扩展"
+        onclick="this.select()">
+    </p>
+    <section class="studio-row guide">
+      <h2>使用桌宠</h2>
+      <ol>
+        <li>双击桌面上的「楚狐狸直播录屏及平台监控-大冰的小屋」即可打开操作台。原先已加载过扩展的话，在扩展管理页点击「重新加载」。</li>
+        <li>桌宠显示「录制待命」就已连上。双击桌宠打开操作台，拖动可换位置，右键可以退出。</li>
+        <li>在直播间开始录制后，小电脑会亮红灯并显示计时。</li>
+      </ol>
+    </section>
+    <section class="studio-row guide">
+      <h2>录一场直播</h2>
+      <ol>
+        <li>打开具体直播间，等画面正常播放并打开直播声音。</li>
+        <li>点「楚狐狸直播录屏及平台监控-大冰的小屋」→「开始录制」。浏览器仍在播放时可以切到其他标签页。</li>
+        <li>点「抓取精彩片段」可保留眼前这一段和触发前的画面。结束整场录制时点「停止并保存」。</li>
+      </ol>
+    </section>
+    <section class="studio-row guide">
+      <h2>精彩瞬间与提醒</h2>
+      <ol>
+        <li>工作台可调整精彩关键词。也可以开启弹幕热度触发，5 秒内达到 8 条时自动抓取。每段与整场录像保存在一起。</li>
+        <li>在「违规词提醒」设置要留意的词并保存。弹幕、直播网页提供的字幕命中时可查看原文和时间，也可开启桌面通知。</li>
+        <li>直播语音检测可单独开启，需要本机 Chrome 支持中文语音包。规则保存后对正在录制的场次生效。</li>
+      </ol>
+    </section>
+    <section class="studio-row guide"><h2>录像与弹幕对齐</h2>
+      <ol>
+        <li>每场都有独立文件夹，包含录像、弹幕 <code>danmaku.jsonl</code>、每五秒采样的 <code>metrics.csv</code> 、提醒和片段时间线 <code>timeline.jsonl</code> 以及 <code>session.json</code>。</li>
+        <li>把同一场的文件一起给 AI。<code>timestamp</code> 为浏览器采集时间，<code>offset_ms</code> 为从录像起点算起的毫秒数。</li>
+        <li>读不到的指标会留空。带 * 的累计观看值是打开直播页时的快照。录下的是浏览器实际播放的画面和声音。</li>
+      </ol>
+    </section>
+  </main>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('extension-path').value =
+        decodeURIComponent(new URL('./Chrome%20扩展', location.href).pathname);
+    }
+  </script>
+</body>
+</html>
