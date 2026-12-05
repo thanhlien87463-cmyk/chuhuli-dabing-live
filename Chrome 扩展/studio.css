@@ -1,0 +1,75 @@
+:root {
+  color-scheme: dark;
+  --bg: #111110;
+  --panel: #1a1a18;
+  --line: #34342e;
+  --text: #f5f2e8;
+  --muted: #b0ada2;
+  --accent: #ffc629;
+  --red: #ff8295;
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+button, .button {
+  font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 8px;
+  background: transparent; padding: 8px 14px; cursor: pointer; text-decoration: none;
+}
+button:hover:not(:disabled), .button:hover { border-color: var(--accent); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button:disabled { cursor: default; opacity: .55; }
+.primary {
+  background: var(--accent); color: #191608; font-weight: 700; border-color: transparent;
+}
+.primary[data-state="recording"] { background: #ffbdc8; color: #41131e; }
+.masthead { display: flex; align-items: center; gap: 10px; }
+.quiet { margin-left: auto; padding: 4px 9px; color: var(--muted); font-size: 12px; }
+.popup { width: 375px; }
+.popup main { padding: 16px; }
+.popup h1 { font-size: 17px; font-weight: 750; color: var(--accent); }
+.session { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+.line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.platform { color: var(--muted); font-size: 12px; font-weight: 650; }
+.status { font-size: 12px; }
+.status[data-state="recording"] { color: var(--red); }
+.status[data-state="recording"]::before { content: "●"; margin-right: 6px; }
+.room { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 6px; }
+.timer { font-size: 37px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.04em; margin-top: 1px; }
+.metric-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+.metric-grid > div { display: grid; padding: 8px 10px 7px; min-width: 0; }
+.metric-grid > div + div { border-left: 1px solid var(--line); }
+.metric-grid span { color: var(--muted); font-size: 11px; }
+.metric-grid strong { font-size: 17px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.panel-footer { display: grid; gap: 7px; margin-top: 10px; }
+.collection, .message { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.message:empty, .collection:empty { display: none; }
+.message.error { color: var(--red); }
+.full { width: 100%; }
+.studio main { width: min(810px, calc(100% - 48px)); margin: 0 auto; padding: 30px 0 48px; }
+.studio-label { color: var(--muted); font-size: 13px; }
+.hero { padding: 38px 0 31px; border-bottom: 1px solid var(--line); }
+.hero h1 { font-size: clamp(39px, 7vw, 65px); line-height: 1.16; color: var(--accent); letter-spacing: -.045em; font-weight: 830; }
+.hero p { margin-top: 13px; color: var(--muted); }
+.platforms { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 21px; }
+.studio-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.studio h2 { font-size: 17px; }
+.studio-row p, .history > p { margin-top: 4px; color: var(--muted); }
+.studio-row button { flex: 0 0 auto; }
+.guide { align-items: baseline; }
+.guide ol { width: min(500px, 78%); margin: 0; padding-left: 20px; color: var(--muted); }
+.guide li + li { margin-top: 5px; }
+.emphasis { color: var(--text); margin: 0 3px; }
+.history { padding: 21px 0; border-bottom: 1px solid var(--line); }
+#history:not(:empty) { margin-top: 10px; display: grid; gap: 8px; }
+.card { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.card h3 { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.card p { margin-top: 3px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.card button { flex: 0 0 auto; font-size: 12px; }
+.studio footer { color: var(--muted); font-size: 12px; margin-top: 17px; }
+@media (max-width: 510px) {
+  .studio main { width: calc(100% - 28px); }
+  .guide { display: block; }
+  .guide ol { width: 100%; margin-top: 8px; }
+}

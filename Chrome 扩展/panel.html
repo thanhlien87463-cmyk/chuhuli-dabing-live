@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>楚狐狸直播录屏及平台监控-大冰的小屋</title>
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="desk.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body class="popup">
+  <main>
+    <header class="bar">
+      <h1>楚狐狸直播录屏及平台监控-大冰的小屋</h1>
+      <button id="settings" class="quiet pet-launch" title="点击桌宠，打开录制操作台">
+        <img src="icons/recorder-pet.png" width="32" height="32" alt=""> 打开操作台
+      </button>
+    </header>
+    <section class="session">
+      <div class="line"><span id="platform" class="platform">抖音 · 快手</span><span id="status" class="status" data-state="idle">待录制</span></div>
+      <p id="room" class="room" title="">正在识别当前标签页</p>
+      <div class="timer" id="timer">00:00:00</div>
+    </section>
+    <div class="metric-grid" aria-label="直播数据">
+      <div><span>在线人数</span><strong id="online">—</strong></div>
+      <div><span>点赞</span><strong id="likes">—</strong></div>
+      <div><span>累计观看</span><strong id="totalViews">—</strong></div>
+    </div>
+    <div class="panel-footer">
+      <p id="alert" role="status" class="word-alert"></p>
+      <p id="collection" class="collection"></p>
+      <p id="message" role="status" class="message"></p>
+      <button id="action" class="primary full" disabled>开始录制</button>
+      <button id="highlight" disabled>抓取精彩片段</button>
+    </div>
+  </main>
+</body>
+</html>

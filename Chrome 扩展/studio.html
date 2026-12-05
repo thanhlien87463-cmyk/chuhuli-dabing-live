@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>楚狐狸直播录屏及平台监控-大冰的小屋 · 操作台</title>
+    <link rel="stylesheet" href="studio.css">
+    <link rel="stylesheet" href="desk.css">
+    <script type="module" src="studio.js"></script>
+  </head>
+  <body class="desktop">
+    <header class="system">
+      <span>
+        <img src="icons/home.png" alt="">
+        楚狐狸的录制桌面
+      </span>
+      <time id="wallclock"></time>
+    </header>
+    <div class="workspace">
+      <nav class="shortcuts" aria-label="工作台快捷方式">
+        <a href="#console" class="pet-shortcut" title="点击桌宠，打开录制操作台">
+          <img src="icons/recorder-pet.png" width="48" height="48" alt="">
+          桌宠操作台
+        </a>
+        <a href="#moments">
+          <img src="icons/gallery.png" alt="">
+          精彩瞬间
+        </a>
+        <a href="#rules">
+          <img src="icons/tasks.png" alt="">
+          违规词提醒
+        </a>
+        <a href="#history">
+          <img src="icons/notes.png" alt="">
+          录制记录
+        </a>
+      </nav>
+      <main>
+        <section id="console" class="window" tabindex="-1" aria-label="录制操作台">
+          <header class="bar">
+            <img src="icons/home.png" alt="">
+            <h1>楚狐狸直播录屏及平台监控-大冰的小屋</h1>
+          </header>
+          <div class="desk-surface control-layout">
+            <div class="inputs">
+              <label for="rooms">直播间</label>
+              <select id="rooms">
+                <option value="">正在查找已打开的直播间…</option>
+              </select>
+              <div class="commands">
+                <button id="record" class="primary" disabled>开始录制</button>
+                <button id="focus-room" hidden>前往直播间</button>
+              </div>
+              <p id="room-help" hidden>如果直播开在抖音搜索页，可直接点该标签页工具栏的「楚狐狸直播录屏及平台监控-大冰的小屋」。</p>
+              <p id="feedback" role="status"></p>
+              <div class="sources">
+                <a href="https://live.douyin.com/" target="_blank" rel="noreferrer">抖音直播 ↗</a>
+                <a href="https://live.kuaishou.com/" target="_blank" rel="noreferrer">快手直播 ↗</a>
+              </div>
+            </div>
+            <div class="display">
+              <div class="line">
+                <span id="phase">待录制</span>
+                <span>录制时长</span>
+              </div>
+              <strong id="timer">00:00:00</strong>
+              <div class="line">
+                <span id="counts">0 条弹幕</span>
+                <span id="size">0 MB</span>
+              </div>
+            </div>
+          </div>
+          <div class="statusbar">
+            <span id="folder">正在检查保存位置…</span>
+            <button id="choose">选择文件夹</button>
+          </div>
+        </section>
+        <div class="columns">
+          <section id="moments" class="window">
+            <header class="bar">
+              <img src="icons/gallery.png" alt="">
+              <h2>精彩瞬间</h2>
+            </header>
+            <div class="desk-surface pane">
+              <button id="highlight" disabled>抓取精彩片段</button>
+              <p>保留触发前的画面，再录 6 秒。相邻触发合并为一段。</p>
+              <label class="check">
+                <input type="checkbox" id="auto">
+                弹幕命中关键词，或 5 秒内达到 8 条时自动抓取
+              </label>
+              <label for="high-words">精彩关键词</label>
+              <textarea rows="2" id="high-words"></textarea>
+              <button id="save-high">保存精彩规则</button>
+              <span id="high-result" role="status"></span>
+              <ul id="clips" class="events"></ul>
+            </div>
+          </section>
+          <section id="rules" class="window">
+            <header class="bar">
+              <img src="icons/tasks.png" alt="">
+              <h2>违规词提醒</h2>
+            </header>
+            <div class="desk-surface pane">
+              <label for="warn-words">自定义提醒词</label>
+              <textarea id="warn-words" rows="2" placeholder="每行一词，或用逗号分隔"></textarea>
+              <p>按词匹配弹幕和网页字幕，记录命中原文与时间。清空词表可关闭提醒。</p>
+              <label class="check">
+                <input type="checkbox" id="voice">
+                同时检测直播语音（本机中文识别）
+              </label>
+              <p id="speech-pack" role="status"></p>
+              <p id="voice-state"></p>
+              <button id="model" hidden>下载中文语音包</button>
+              <div class="commands">
+                <button id="save-warn">保存提醒规则</button>
+                <button id="notify">开启桌面通知</button>
+              </div>
+              <span id="warn-result" role="status"></span>
+              <ul id="alerts" class="events" aria-live="polite"></ul>
+            </div>
+          </section>
+        </div>
+        <section class="window" id="history">
+          <header class="bar">
+            <img src="icons/notes.png" alt="">
+            <h2>录制记录</h2>
+          </header>
+          <div class="desk-surface pane">
+            <p id="empty">还没有录制记录。</p>
+            <div id="records"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog id="preview">
+      <header class="bar">
+        <h2>精彩片段回放</h2>
+        <button id="close-preview">关闭</button>
+      </header>
+      <video controls playsinline></video>
+    </dialog>
+  </body>
+</html>
